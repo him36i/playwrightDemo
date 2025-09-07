@@ -28,7 +28,7 @@ test('Home Page', async ({ page }) => {
 
   const title = await page.title();
   console.log('Page title is: ' + title);
-  await expect(page).toHaveTitle('STORE');
+  await expect(page).toHaveTitle('STOREE');
 
   const currentURL = page.url();
   console.log('Page URL is: ' + currentURL);

@@ -7,26 +7,26 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: 🧾 Checkout Code
+      - name:  Checkout Code
         uses: actions/checkout@v3
 
-      - name: ⚙️ Setup Node.js
+      - name:  Setup Node.js
         uses: actions/setup-node@v3
         with:
           node-version: '18'
 
-      - name: 📦 Install Dependencies
+      - name: Install Dependencies
         run: npm ci
 
-      - name: 🌐 Install Playwright Browsers
+      - name:  Install Playwright Browsers
         run: npx playwright install --with-deps
 
-      - name: 🧪 Run Playwright Tests
+      - name:  Run Playwright Tests
         run: npx playwright test
         env:
           CI: true
 
-      - name: 📂 Check if allure-results exist
+      - name:  Check if allure-results exist
         run: |
           echo " Checking allure-results folder:"
           if [ -d "./allure-results" ]; then
@@ -35,20 +35,20 @@ jobs:
             echo " allure-results folder NOT FOUND!"
           fi
 
-      - name: 📥 Install Allure CLI
+      - name:  Install Allure CLI
         run: npm install -g allure-commandline --save-dev
 
-      - name: 📊 Try to Generate Allure Report
+      - name:  Try to Generate Allure Report
         continue-on-error: true
         run: |
           if [ -d "./allure-results" ]; then
-            echo "✅ allure-results folder found"
+            echo " allure-results folder found"
             npx allure generate ./allure-results --clean -o ./allure-report
           else
-            echo "⚠️ Skipping report generation: no results"
+            echo " Skipping report generation: no results"
           fi
 
-      - name: 📤 Upload Allure Report as Artifact
+      - name:  Upload Allure Report as Artifact
         if: always()
         uses: actions/upload-artifact@v4
         with:

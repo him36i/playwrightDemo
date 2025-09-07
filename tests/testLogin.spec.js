@@ -15,3 +15,11 @@ test('Login Test using JSON data', async ({ page }) => {
 
   console.log("Selected product: " + testData1.product);
 });
+
+
+test('added', async ({page})=>{
+
+   await page.goto("url")
+   
+
+})
